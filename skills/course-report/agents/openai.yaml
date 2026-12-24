@@ -1,0 +1,4 @@
+interface:
+  display_name: "大作业报告"
+  short_description: "按课程要求组织理工科报告，核查文献与数据，绘制插图并检查提交版排版"
+  default_prompt: "请用 $course-report 对照作业要求和现有资料，整理报告、核对论据并检查最终版式。"

@@ -1,0 +1,81 @@
+% !TeX program = xelatex
+% 可独立编译的中文单栏样稿。使用时复制到报告目录，按任务替换示例或删除不适用的部分。
+\documentclass[UTF8,a4paper,11pt,fontset=none]{ctexart}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,graphicx,booktabs,caption,placeins}
+\IfFontExistsTF{SimSun}
+  {\setCJKmainfont[AutoFakeBold=2]{SimSun}}
+  {\setCJKmainfont{FandolSong-Regular.otf}[BoldFont=FandolSong-Bold.otf]}
+\IfFontExistsTF{SimHei}
+  {\setCJKsansfont{SimHei}[AutoFakeBold=1.5]}
+  {\setCJKsansfont{FandolHei-Regular.otf}[BoldFont=FandolHei-Bold.otf]}
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\setmainfont{TeX Gyre Termes}}
+\usepackage[hidelinks,unicode]{hyperref}
+\ctexset{
+ section={format=\centering\sffamily\bfseries\large,beforeskip=16pt,afterskip=10pt},
+ subsection={format=\sffamily\bfseries\normalsize,beforeskip=12pt,afterskip=6pt}}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\renewcommand{\thefigure}{\thesection-\arabic{figure}}
+\renewcommand{\thetable}{\thesection-\arabic{table}}
+\captionsetup{font=small,labelsep=quad,skip=6pt}
+\captionsetup[table]{position=top}
+\setlength{\intextsep}{12pt}
+\setlength{\textfloatsep}{12pt}
+\newcommand{\bodyspacing}{%
+  \setlength{\baselineskip}{20pt}%
+  \setlength{\abovedisplayskip}{9pt}\setlength{\belowdisplayskip}{9pt}%
+  \setlength{\abovedisplayshortskip}{8pt}\setlength{\belowdisplayshortskip}{8pt}}
+\AddToHook{cmd/normalsize/after}{\bodyspacing}
+\pagestyle{plain}
+\raggedbottom
+\widowpenalty=8000
+\clubpenalty=8000
+\begin{document}
+% 课程要求封面时在此添加 titlepage，课程和个人字段由用户提供。
+\begin{center}
+  {\sffamily\bfseries\zihao{2} 示例题目：误差指标的选择与解释\par}
+  \vspace{6pt}
+  {\zihao{4} ——以等权观测为例\par}
+\end{center}
+\noindent{\sffamily\bfseries 摘\quad 要：}本文以两组构造数据说明，均方根误差相同的观测序列可以具有不同的平均偏差。评价观测结果时应同时考察误差方向及大小。\par
+\noindent{\sffamily\bfseries 关键词：}观测误差；平均偏差；均方根误差
+% 不需要英文摘要时删除以下英文块。
+\begin{center}
+  {\bfseries\large Choosing and Interpreting Error Metrics\par}
+  \vspace{6pt}
+  Equally Weighted Observations
+\end{center}
+\noindent\textbf{Abstract:} Two illustrative sequences have identical root mean square errors but different mean signed errors. Both error magnitude and direction matter when comparing observations.\par
+\noindent\textbf{Keywords:} observation error; mean signed error; root mean square error
+
+\section{问题与数据}
+本例只使用构造数据，误差定义为观测值减去参考值，单位为米。两组序列均含四次等权观测。
+\section{评价方法}
+记第 $i$ 次观测误差为 $e_i$，样本数为 $n$。平均偏差与均方根误差分别为
+\begin{equation}\label{eq:metrics}
+  \bar e=\frac{1}{n}\sum_{i=1}^n e_i,\qquad
+  \mathrm{RMSE}=\sqrt{\frac{1}{n}\sum_{i=1}^n e_i^2}.
+\end{equation}
+\section{结果与讨论}
+将两组误差代入式~\eqref{eq:metrics}，结果见表~\ref{tab:example}。
+\begin{table}[!htbp]
+\centering
+\caption{两组构造数据的误差指标（米）}\label{tab:example}
+\begin{tabular}{lccc}
+\toprule
+组别 & 误差序列 & 平均偏差 & 均方根误差\\
+\midrule
+甲 & $-1,1,-1,1$ & 0 & 1\\
+乙 & $1,1,1,1$ & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+两组误差的绝对值相同。甲组正负误差相抵，乙组误差始终为正。仅看均方根误差无法识别这一差异。
+\FloatBarrier
+\section{结论}
+比较观测误差时，应结合平均偏差判断方向。仅凭这两组构造数据无法推断实际仪器的误差来源。
+% 有外部资料时按课程指定体例引入真实文献，不保留无调用的示例条目。
+\end{document}
