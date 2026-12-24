@@ -1,0 +1,4 @@
+interface:
+  display_name: "视觉实验代码组织"
+  short_description: "梳理视觉项目的训练与评估入口，拆分模型和配置并核对重构前后的结果"
+  default_prompt: "请用 $visioncodewritting 梳理这个视觉项目的代码和配置，保留原有命令，并对照重构前后的实验结果。"
